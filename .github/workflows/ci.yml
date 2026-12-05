@@ -23,7 +23,7 @@ concurrency:
 jobs:
   html:
     name: html validity
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The Nu Html Checker (vnu), the engine behind validator.w3.org, run
@@ -42,14 +42,14 @@ jobs:
 
   links:
     name: links and anchors
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: ./scripts/check-links.sh
 
   policy:
     name: OPA policy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

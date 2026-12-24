@@ -10,6 +10,8 @@ Live URL once deployed: **https://ayanich.github.io**
 - `404.html` — friendly not-found page
 - `.nojekyll` — tells GitHub Pages to skip Jekyll processing (we don't need it)
 - `README.md` — this file
+- `scripts/check.sh` — the checks to pass before a change is done
+- `CLAUDE.md`, `.claude/` — rules, permissions and the Stop hook for Claude Code sessions
 
 ## Deploy to GitHub Pages
 
@@ -84,3 +86,14 @@ python3 -m http.server 8000
 ```
 
 …or just double-click `index.html`.
+
+## Checks
+
+```bash
+bash scripts/check.sh        # HTML validity, anchors and the workflow policy
+./scripts/check-links.sh     # anchors, plus every external link
+```
+
+`check.sh` needs Java and npm, and conftest for the workflow policy (skipped without it). CI runs
+all of this on every PR. In Claude Code cloud sessions, a Stop hook runs `check.sh` before the
+session can finish.

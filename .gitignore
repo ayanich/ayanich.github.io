@@ -1,0 +1,8 @@
+# The shared policy bundle, pulled by scripts/check.sh
+.conftest/
+
+# Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+.DS_Store
